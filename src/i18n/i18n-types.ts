@@ -152,6 +152,11 @@ type RootTranslation = {
 	}
 	autoImport: {
 		/**
+		 * S​a​n​d​b​o​x​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​ ​a​u​t​o​-​i​m​p​o​r​t​ ​f​a​i​l​e​d​:​ ​{​e​r​r​o​r​}​.​ ​R​e​s​o​l​v​e​ ​t​h​i​s​ ​e​r​r​o​r​ ​a​n​d​ ​r​e​t​r​y​,​ ​o​r​ ​t​u​r​n​ ​o​f​f​ ​A​u​t​o​-​i​m​p​o​r​t​ ​t​o​ ​u​s​e​ ​y​o​u​r​ ​c​o​n​f​i​g​u​r​e​d​ ​a​d​d​r​e​s​s​e​s​.
+		 * @param {unknown} error
+		 */
+		failed: RequiredParams<'error'>
+		/**
 		 * A​u​t​o​-​i​m​p​o​r​t​ ​s​a​n​d​b​o​x​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s
 		 */
 		label: string
@@ -689,6 +694,10 @@ export type TranslationFunctions = {
 		hint: () => LocalizedString
 	}
 	autoImport: {
+		/**
+		 * Sandbox receiving address auto-import failed: {error}. Resolve this error and retry, or turn off Auto-import to use your configured addresses.
+		 */
+		failed: (arg: { error: unknown }) => LocalizedString
 		/**
 		 * Auto-import sandbox receiving address
 		 */

@@ -45,6 +45,8 @@ const en = {
     hint: 'Exact = use the exact amount you enter; Auto = system adjusts amount within a tiny range to avoid address conflicts on shared addresses.',
   },
   autoImport: {
+    failed:
+      'Sandbox receiving address auto-import failed: {error}. Resolve this error and retry, or turn off Auto-import to use your configured addresses.',
     label: 'Auto-import sandbox receiving address',
     hint: 'When on, a deterministic burner sandbox address is imported for this order before creating it — useful when your org has no addresses yet. Turn it off if you want to use only the addresses you manage yourself.',
   },

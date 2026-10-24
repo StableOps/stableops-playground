@@ -1,4 +1,4 @@
-import type { ChainId } from '@stableops/api-sdk'
+import { StableOps, type ChainId } from '@stableops/api-sdk'
 
 import { base58CheckEncode, base58Encode } from './base58'
 import { isSolanaChain, isTronChain } from './chains'
@@ -71,27 +71,24 @@ export type ImportSandboxAddressInput = {
   fetchImpl?: typeof fetch
 }
 
-// 为本 sandbox 订单导入确定性 burner 收款地址。直连 POST /v1/addresses/import（Bearer API Key），
-// SINGLE 模式 + 每单独立地址；import 幂等（skipDuplicates）。失败不在此抛出由调用方处理——
-// 已配置地址池的 org 走此 best-effort 后，真正的错误（若有）会在随后的建单处暴露。
+// 为本 sandbox 订单导入独立收款地址，重复导入由服务端跳过。
+// 使用 SDK 检查响应状态并保留错误详情，导入失败时由调用方提示，避免继续建单掩盖原因。
 export async function importSandboxAddress(input: ImportSandboxAddressInput): Promise<void> {
-  const fetchImpl = input.fetchImpl ?? fetch
-  const base = input.baseUrl.replace(/\/+$/u, '')
+  const client = new StableOps({
+    apiKey: input.apiKey,
+    baseUrl: input.baseUrl.replace(/\/+$/u, ''),
+    fetch: input.fetchImpl,
+  })
   for (const chain of Array.from(new Set(input.chains))) {
     const address = await demoSandboxAddressForChain(
       chain as ChainId,
       `${chain}:${input.merchantOrderId}`,
     )
-    await fetchImpl(`${base}/v1/addresses/import`, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        authorization: `Bearer ${input.apiKey}`,
-      },
-      body: JSON.stringify({
-        addresses: [{ chain, address, label: `playground-${input.merchantOrderId}` }],
-        mode: 'single',
-      }),
+    await client.addresses.import({
+      chain,
+      addresses: [address],
+      label: `playground-${input.merchantOrderId}`,
+      mode: 'single',
     })
   }
 }

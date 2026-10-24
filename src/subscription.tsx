@@ -112,7 +112,8 @@ export function Subscription({
   className,
 }: SubscriptionProps) {
   const locale: Locales = localeProp === 'zh' ? 'zh' : 'en'
-  const copy = i18nObject(locale).subscription
+  const LL = i18nObject(locale)
+  const copy = LL.subscription
   const [apiKey, setApiKey] = useState(apiKeyProp)
   const [selectedChains, setSelectedChains] = useState<string[]>(['base-sepolia:USDC'])
   const [autoImportAddress, setAutoImportAddress] = useState(true)
@@ -304,8 +305,12 @@ export function Subscription({
             merchantOrderId: buildInvoiceAddressSeed(user.merchantUserId, invoice.id),
             chains,
           })
-        } catch {
-          /* 地址自举失败不阻断，checkout 建单会返回准确错误。 */
+        } catch (err) {
+          throw new Error(
+            LL.autoImport.failed({
+              error: err instanceof Error ? err.message : copy.unknownError(),
+            }),
+          )
         }
       }
 

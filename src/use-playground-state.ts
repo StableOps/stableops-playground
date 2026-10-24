@@ -251,8 +251,7 @@ export function usePlaygroundState(input: UsePlaygroundStateInput): UsePlaygroun
     updateStep(0, { status: 'pending' })
     const merchantOrderId = `playground_${Date.now().toString(36)}`
     try {
-      // 新建 org 地址池为空，先为本订单的每条选中链导入独立 sandbox 地址（best-effort；
-      // 已配置地址池的 org 无副作用）。
+      // 新建组织地址池为空，先为本订单的每条选中链导入独立沙盒地址。
       if (autoImportAddress) {
         try {
           await importSandboxAddress({
@@ -262,11 +261,10 @@ export function usePlaygroundState(input: UsePlaygroundStateInput): UsePlaygroun
             chains: selectedOptions.map((o) => String(o.chain)),
           })
         } catch (importErr) {
-          // 套餐地址配额超限时立即抛出，让外层 catch 显示服务器真实消息；
-          // 其余网络/临时错误仍静默忽略，建单失败时会在外层补更具体的提示。
-          if (importErr instanceof StableOpsError && importErr.code === 'plan_quota_exceeded') {
-            throw importErr
-          }
+          const detail = LL.autoImport.failed({ error: errMessage(importErr) })
+          updateStep(0, { status: 'error', detail })
+          append(LL.log.createFailed({ error: detail }))
+          return
         }
       }
       const created = await client.paymentOrders.create(

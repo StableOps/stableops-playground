@@ -140,8 +140,13 @@ export function Checkout({
             merchantOrderId: trimmedMerchantOrderId,
             chains: selectedAssets.map((asset) => asset.chain),
           })
-        } catch {
-          /* 地址自举失败不阻断 */
+        } catch (err) {
+          setError(
+            LL.autoImport.failed({
+              error: err instanceof Error ? err.message : copy.unknownError(),
+            }),
+          )
+          return
         }
       }
       const stableops = new StableOps({
