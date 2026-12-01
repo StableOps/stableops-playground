@@ -1,4 +1,8 @@
-import type { AcceptedAssetInput, CreateCheckoutSessionInput } from '@stableops/api-sdk'
+import type {
+  AcceptedAssetInput,
+  CreateCheckoutSessionInput,
+  CreatePaymentLinkInput,
+} from '@stableops/api-sdk'
 
 export type BuildCheckoutSessionInputParams = {
   merchantOrderId: string
@@ -12,6 +16,38 @@ export type BuildCheckoutSessionInputParams = {
   cancelUrl?: string
   walletConnectProjectId?: string
   metadata?: Record<string, unknown>
+}
+
+export type BuildPaymentLinkInputParams = CreatePaymentLinkInput & {
+  amount: string
+  amountType: 'fixed' | 'custom'
+}
+
+export function buildPaymentLinkInput({
+  amount,
+  amountType,
+  minAmount: _minAmount,
+  suggestedAmounts,
+  walletConnectProjectId,
+  ...input
+}: BuildPaymentLinkInputParams): CreatePaymentLinkInput {
+  const trimmedWalletConnectProjectId = walletConnectProjectId?.trim()
+  return {
+    ...input,
+    amountType,
+    ...(amountType === 'custom'
+      ? {
+          minAmount: amount,
+          suggestedAmounts: (suggestedAmounts ?? [])
+            .map((value) => value.trim())
+            .filter(Boolean)
+            .slice(0, 3),
+        }
+      : { amount }),
+    ...(trimmedWalletConnectProjectId
+      ? { walletConnectProjectId: trimmedWalletConnectProjectId }
+      : {}),
+  }
 }
 
 export function buildCheckoutSessionInput({

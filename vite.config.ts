@@ -20,6 +20,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   optimizeDeps: {
     include: workspaceDeps,
+    // 工作区 SDK 改动不会改变 lockfile，Vite 会继续复用旧预构建产物；
+    // 强制重建，避免付款链接等新增字段在本地演示里被旧 dist 静默丢弃。
+    force: true,
   },
   build: {
     commonjsOptions: {

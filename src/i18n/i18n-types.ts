@@ -337,13 +337,50 @@ type RootTranslation = {
 		 */
 		apiKeyHint: string
 		/**
+		 * C​h​e​c​k​o​u​t​ ​t​y​p​e
+		 */
+		checkoutType: string
+		/**
+		 * O​n​e​-​t​i​m​e​ ​s​e​s​s​i​o​n
+		 */
+		checkoutSession: string
+		/**
+		 * P​a​y​m​e​n​t​ ​l​i​n​k
+		 */
+		paymentLink: string
+		/**
 		 * M​e​r​c​h​a​n​t​ ​o​r​d​e​r​ ​I​D
 		 */
 		merchantOrderId: string
 		/**
+		 * A​m​o​u​n​t​ ​t​y​p​e
+		 */
+		amountType: string
+		/**
+		 * F​i​x​e​d​ ​a​m​o​u​n​t
+		 */
+		amountFixed: string
+		/**
+		 * C​u​s​t​o​m​ ​a​m​o​u​n​t
+		 */
+		amountCustom: string
+		/**
 		 * A​m​o​u​n​t
 		 */
 		amount: string
+		/**
+		 * M​i​n​i​m​u​m​ ​a​m​o​u​n​t
+		 */
+		minimumAmount: string
+		/**
+		 * S​u​g​g​e​s​t​e​d​ ​a​m​o​u​n​t​s​ ​(​o​p​t​i​o​n​a​l​)
+		 */
+		suggestedAmounts: string
+		/**
+		 * S​u​g​g​e​s​t​e​d​ ​a​m​o​u​n​t​ ​{​n​u​m​b​e​r​}
+		 * @param {unknown} number
+		 */
+		suggestedAmount: RequiredParams<'number'>
 		/**
 		 * C​h​a​i​n​s​ ​a​n​d​ ​a​s​s​e​t​s​ ​(​m​u​l​t​i​-​s​e​l​e​c​t​)
 		 */
@@ -385,6 +422,30 @@ type RootTranslation = {
 		 */
 		metadata: string
 		/**
+		 * C​o​l​l​e​c​t​ ​p​a​y​e​r​ ​i​n​f​o​r​m​a​t​i​o​n
+		 */
+		payerFields: string
+		/**
+		 * N​a​m​e
+		 */
+		payerName: string
+		/**
+		 * E​m​a​i​l
+		 */
+		payerEmail: string
+		/**
+		 * B​u​s​i​n​e​s​s​ ​r​e​f​e​r​e​n​c​e
+		 */
+		payerReference: string
+		/**
+		 * N​o​t​e
+		 */
+		payerNote: string
+		/**
+		 * S​e​l​e​c​t​e​d​ ​f​i​e​l​d​s​ ​a​p​p​e​a​r​ ​b​e​f​o​r​e​ ​c​h​e​c​k​o​u​t​ ​a​n​d​ ​a​r​e​ ​o​p​t​i​o​n​a​l​ ​f​o​r​ ​t​h​e​ ​p​a​y​e​r​.​ ​I​n​f​o​r​m​a​t​i​o​n​ ​i​s​ ​s​a​v​e​d​ ​w​i​t​h​ ​t​h​e​ ​o​r​d​e​r​;​ ​a​ ​r​e​f​e​r​e​n​c​e​ ​d​o​e​s​ ​n​o​t​ ​v​e​r​i​f​y​ ​i​d​e​n​t​i​t​y​.
+		 */
+		payerHint: string
+		/**
 		 * A​u​t​o​-​i​m​p​o​r​t​ ​s​a​n​d​b​o​x​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s
 		 */
 		autoImport: string
@@ -410,6 +471,10 @@ type RootTranslation = {
 		 */
 		create: string
 		/**
+		 * C​r​e​a​t​e​ ​a​n​d​ ​o​p​e​n​ ​p​a​y​m​e​n​t​ ​l​i​n​k
+		 */
+		createPaymentLink: string
+		/**
 		 * N​e​w​ ​m​e​r​c​h​a​n​t​ ​o​r​d​e​r​ ​I​D
 		 */
 		newOrderId: string
@@ -417,6 +482,10 @@ type RootTranslation = {
 		 * E​n​t​e​r​ ​a​ ​s​a​n​d​b​o​x​ ​A​P​I​ ​k​e​y​,​ ​m​e​r​c​h​a​n​t​ ​o​r​d​e​r​ ​I​D​,​ ​a​n​d​ ​a​m​o​u​n​t​.
 		 */
 		missingRequired: string
+		/**
+		 * E​n​t​e​r​ ​a​ ​s​a​n​d​b​o​x​ ​A​P​I​ ​k​e​y​,​ ​c​h​e​c​k​o​u​t​ ​t​i​t​l​e​,​ ​a​n​d​ ​a​m​o​u​n​t​.
+		 */
+		missingPaymentLinkRequired: string
 		/**
 		 * S​e​l​e​c​t​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​c​h​a​i​n​.
 		 */
@@ -859,13 +928,49 @@ export type TranslationFunctions = {
 		 */
 		apiKeyHint: () => LocalizedString
 		/**
+		 * Checkout type
+		 */
+		checkoutType: () => LocalizedString
+		/**
+		 * One-time session
+		 */
+		checkoutSession: () => LocalizedString
+		/**
+		 * Payment link
+		 */
+		paymentLink: () => LocalizedString
+		/**
 		 * Merchant order ID
 		 */
 		merchantOrderId: () => LocalizedString
 		/**
+		 * Amount type
+		 */
+		amountType: () => LocalizedString
+		/**
+		 * Fixed amount
+		 */
+		amountFixed: () => LocalizedString
+		/**
+		 * Custom amount
+		 */
+		amountCustom: () => LocalizedString
+		/**
 		 * Amount
 		 */
 		amount: () => LocalizedString
+		/**
+		 * Minimum amount
+		 */
+		minimumAmount: () => LocalizedString
+		/**
+		 * Suggested amounts (optional)
+		 */
+		suggestedAmounts: () => LocalizedString
+		/**
+		 * Suggested amount {number}
+		 */
+		suggestedAmount: (arg: { number: unknown }) => LocalizedString
 		/**
 		 * Chains and assets (multi-select)
 		 */
@@ -907,6 +1012,30 @@ export type TranslationFunctions = {
 		 */
 		metadata: () => LocalizedString
 		/**
+		 * Collect payer information
+		 */
+		payerFields: () => LocalizedString
+		/**
+		 * Name
+		 */
+		payerName: () => LocalizedString
+		/**
+		 * Email
+		 */
+		payerEmail: () => LocalizedString
+		/**
+		 * Business reference
+		 */
+		payerReference: () => LocalizedString
+		/**
+		 * Note
+		 */
+		payerNote: () => LocalizedString
+		/**
+		 * Selected fields appear before checkout and are optional for the payer. Information is saved with the order; a reference does not verify identity.
+		 */
+		payerHint: () => LocalizedString
+		/**
 		 * Auto-import sandbox receiving address
 		 */
 		autoImport: () => LocalizedString
@@ -931,6 +1060,10 @@ export type TranslationFunctions = {
 		 */
 		create: () => LocalizedString
 		/**
+		 * Create and open payment link
+		 */
+		createPaymentLink: () => LocalizedString
+		/**
 		 * New merchant order ID
 		 */
 		newOrderId: () => LocalizedString
@@ -938,6 +1071,10 @@ export type TranslationFunctions = {
 		 * Enter a sandbox API key, merchant order ID, and amount.
 		 */
 		missingRequired: () => LocalizedString
+		/**
+		 * Enter a sandbox API key, checkout title, and amount.
+		 */
+		missingPaymentLinkRequired: () => LocalizedString
 		/**
 		 * Select at least one chain.
 		 */
