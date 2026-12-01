@@ -275,7 +275,7 @@ export function Checkout({
               className={cn(
                 'inline-flex h-8 cursor-pointer items-center justify-center rounded-sm px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
                 checkoutType === type
-                  ? 'bg-background text-foreground shadow-sm'
+                  ? 'bg-background text-foreground'
                   : 'text-muted-foreground hover:text-foreground',
               )}>
               {type === 'session' ? copy.checkoutSession() : copy.paymentLink()}

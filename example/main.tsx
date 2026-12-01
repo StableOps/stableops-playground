@@ -48,7 +48,7 @@ function App() {
           onClick={() => setTab('playground')}
           className={`flex-1 cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
             tab === 'playground'
-              ? 'bg-background text-foreground shadow-sm'
+              ? 'bg-background text-foreground'
               : 'text-muted-foreground hover:text-foreground'
           }`}>
           {locale === 'zh' ? '付款演练' : 'Payment Playground'}
@@ -58,7 +58,7 @@ function App() {
           onClick={() => setTab('checkout')}
           className={`flex-1 cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
             tab === 'checkout'
-              ? 'bg-background text-foreground shadow-sm'
+              ? 'bg-background text-foreground'
               : 'text-muted-foreground hover:text-foreground'
           }`}>
           {locale === 'zh' ? '收银台演示' : 'Checkout Demo'}
